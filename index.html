@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Práctica 4 - Funciones</title>
+</head>
+<body>
+
+    <h1>Práctica 4: Funciones</h1>
+
+    <!-- EJERCICIO 1 -->
+    <div class="caja">
+        <h2>1. Función Tradicional - ¿Es Par o Impar?</h2>
+        <input type="number" id="num1">
+        <button onclick="ejercicio1()">Verificar</button>
+        <div id="res1" class="resultado"></div>
+    </div>
+
+    <!-- EJERCICIO 2 -->
+    <div class="caja">
+        <h2>2. Función Anónima - Factorial</h2>
+        <input type="number" id="num2">
+        <button onclick="ejercicio2()">Calcular</button>
+        <div id="res2" class="resultado"></div>
+    </div>
+
+    <!-- EJERCICIO 3 -->
+    <div class="caja">
+        <h2>3. Arrow Function - Cuadrado</h2>
+        <input type="number" id="num3">
+        <button onclick="ejercicio3()">Calcular</button>
+        <div id="res3" class="resultado"></div>
+    </div>
+
+    <!-- EJERCICIO 4 -->
+    <div class="caja">
+        <h2>4. Comparación de Funciones</h2>
+        <input type="number" id="num4">
+        <button onclick="ejercicio4()">Comparar</button>
+        <div id="res4" class="resultado"></div>
+    </div>
+
+    <!-- EJERCICIO 5 -->
+    <div class="caja">
+        <h2>5. Combinación de Funciones</h2>
+        <input type="number" id="num5">
+        <button onclick="ejercicio5()">Ejecutar</button>
+        <div id="res5" class="resultado"></div>
+    </div>
+
+    <script src="script.js"></script>
+
+        <h1>Calculadora básica</h1>
+    <!-- en este elemento se escribirán todos los resultados -->
+    <div id="salida"></div>
+
+    <script>
+    // dos números definidos por el alumno
+    const num1 = 5;
+    const num2 = -3;
+
+    // 1. función tradicional: determina si un número es positivo, negativo o cero
+    function signo(n) {
+        if (n > 0) {
+            return 'positivo';
+        } else if (n < 0) {
+            return 'negativo';
+        } else {
+            return 'cero';
+        }
+    }
+
+    // 2. función anónima (asignada a variable):
+    //    calcula suma y resta y muestra los resultados
+    const sumaResta = function(a, b) {
+        const s = a + b;
+        const r = a - b;
+        const cont = document.getElementById('salida');
+        cont.innerHTML += `<p>Suma (${a} + ${b}) = ${s}</p>`;
+        cont.innerHTML += `<p>Resta (${a} - ${b}) = ${r}</p>`;
+    };
+
+    // 3. arrow function: multiplicación
+    const multiplicar = (a, b) => a * b;
+
+    // 4. función principal tradicional
+    function main() {
+        const cont = document.getElementById('salida');
+
+        // usa la función de signo para cada número
+        cont.innerHTML += `<p>El número ${num1} es ${signo(num1)}</p>`;
+        cont.innerHTML += `<p>El número ${num2} es ${signo(num2)}</p>`;
+
+        // llama a la función anónima
+        sumaResta(num1, num2);
+
+        // usa la arrow function y muestra el resultado
+        const prod = multiplicar(num1, num2);
+        cont.innerHTML += `<p>Multiplicación (${num1} × ${num2}) = ${prod}</p>`;
+    }
+
+    // ejecución al cargarse la página
+    main();
+    </script>
+
+</body>
+</html>
